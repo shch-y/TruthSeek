@@ -3,6 +3,7 @@ import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
 import {runInNewContext} from "node:vm";
 import {createCodex} from "./codex.mjs";
+import {createOpencode} from "./opencode.mjs";
 
 const host = "127.0.0.1";
 const port = Number(process.env.QIUSHI_PORT || "8764");
@@ -21,7 +22,28 @@ const assets = Object.fromEntries(await Promise.all(Object.keys(mime).map(async 
   [path, await readFile(new URL(`./public${path}`, import.meta.url), "utf8")]
 )));
 const review = runInNewContext(`${assets["/engine.js"]}\nreview;`, {URL});
-const codex = createCodex();
+const backends = {codex: createCodex(), opencode: createOpencode()};
+const backendName = (process.env.QIUSHI_BACKEND || "auto").toLowerCase();
+const knownBackends = ["auto", ...Object.keys(backends)];
+if (!knownBackends.includes(backendName)) {
+  throw new Error(`QIUSHI_BACKEND 必须是 ${knownBackends.join("、")} 之一。`);
+}
+let selectedBackend;
+
+async function backend() {
+  if (backendName !== "auto") return backends[backendName];
+  if (!selectedBackend) {
+    const codex = await backends.codex.account();
+    selectedBackend = codex.status === "ready" ? backends.codex : backends.opencode;
+  }
+  return selectedBackend;
+}
+
+async function accountState() {
+  const engine = await backend();
+  const state = await engine.account();
+  return {...state, provider: state.provider ?? "codex"};
+}
 const maxBody = 192 * 1024;
 let busy = false;
 
@@ -55,7 +77,9 @@ async function handle(req, res) {
       return json(res, 403, {error: "请从求实页面提交请求。"});
     }
     if (path === "/api/account/login") {
-      return json(res, 200, await codex.startLogin());
+      const engine = await backend();
+      const state = await engine.startLogin();
+      return json(res, 200, {...state, provider: state.provider ?? "codex"});
     }
     if (busy) return json(res, 409, {error: "另一篇稿件正在核查。请等待它完成。"});
     let data;
@@ -73,7 +97,7 @@ async function handle(req, res) {
     res.once("close", () => { if (!res.writableEnded) controller.abort(); });
     busy = true;
     try {
-      const outcome = await codex.audit(review.draftLines(data.draft), controller.signal);
+      const outcome = await (await backend()).audit(review.draftLines(data.draft), controller.signal);
       if (outcome.error) return json(res, outcome.status, {error: outcome.error});
       return json(res, 200, review.importReport(outcome.report, data.draft));
     } catch {
@@ -83,7 +107,7 @@ async function handle(req, res) {
     }
   }
   if (req.method === "GET" && path === "/api/account") {
-    return json(res, 200, await codex.account());
+    return json(res, 200, await accountState());
   }
   const file = path === "/" ? "/index.html" : path;
   if (["GET", "HEAD"].includes(req.method) && Object.hasOwn(assets, file)) {

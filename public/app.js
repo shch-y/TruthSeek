@@ -175,17 +175,27 @@ function showAccount(account) {
   install.hidden = accountStatus !== "missing";
   if (account.url) resume.href = account.url;
   if (accountStatus === "ready") {
-    label.textContent = "已登录 ChatGPT";
-    hint.textContent = "使用本机 Codex 的 ChatGPT 登录和订阅额度。";
+    if (account.provider === "opencode") {
+      label.textContent = "本机 opencode 已就绪";
+      hint.textContent = `使用本机 opencode 联网核查${account.model ? `（${account.model}）` : ""}。`;
+    } else {
+      label.textContent = "已登录 ChatGPT";
+      hint.textContent = "使用本机 Codex 的 ChatGPT 登录和订阅额度。";
+    }
   } else if (accountStatus === "signingIn") {
     label.textContent = "等待登录";
     hint.textContent = "请在 Codex 打开的浏览器页面完成登录，然后回到这里。";
   } else if (accountStatus === "missing") {
-    label.textContent = "需要 Codex CLI";
-    hint.textContent = "请安装 Codex CLI 并让 codex 命令出现在 PATH 中，再重新启动求实。";
+    label.textContent = account.provider === "opencode" ? "需要 opencode CLI" : "需要 Codex CLI";
+    hint.textContent = account.provider === "opencode"
+      ? "请安装 opencode 并让 opencode 命令出现在 PATH 中，再重新启动求实。"
+      : "请安装 Codex CLI 并让 codex 命令出现在 PATH 中，再重新启动求实。";
   } else {
     label.textContent = accountStatus === "signedOut" ? "待登录" : "暂时无法检查登录";
-    hint.textContent = account.error || "用你的 ChatGPT 账号登录 Codex，网页就能直接核查稿件。";
+    hint.textContent = account.error ||
+      (account.provider === "opencode"
+        ? "请检查 opencode 的模型配置，完成后刷新页面。"
+        : "用你的 ChatGPT 账号登录 Codex，网页就能直接核查稿件。");
   }
   updateDraft();
   clearTimeout(accountTimer);
