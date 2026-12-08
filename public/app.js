@@ -177,7 +177,7 @@ function showAccount(account) {
   if (accountStatus === "ready") {
     if (account.provider === "opencode") {
       label.textContent = "本机 opencode 已就绪";
-      hint.textContent = `使用本机 opencode 联网核查${account.model ? `（${account.model}）` : ""}。`;
+      hint.textContent = `使用本机 opencode 联网核查${account.model ? `（${account.model}）` : ""}；稿件会发送给该模型服务商。`;
     } else {
       label.textContent = "已登录 ChatGPT";
       hint.textContent = "使用本机 Codex 的 ChatGPT 登录和订阅额度。";
