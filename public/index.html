@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>求实 · 本地审稿工作台</title>
+  <meta name="description" content="科技稿件发布前的事实核查工作台">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./cases.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="./" aria-label="求实首页"><span class="mark" aria-hidden="true"></span>求实</a>
+      <nav aria-label="主要导航"><a href="#workspace">审稿工作台</a><a href="#library">测试案例</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" id="workspace">
+      <p class="kicker">求实 / 编辑工作台</p>
+      <h1>科技稿件事实核查</h1>
+      <p>上传稿件，定位有实质影响的事实错误和论断问题。</p>
+    </section>
+    <div class="workspace">
+      <section class="panel input" aria-labelledby="input-title">
+        <div class="panel-head"><h2 id="input-title">稿件</h2><button type="button" class="quiet" id="clear">清空</button></div>
+        <label class="drop" id="drop" for="file"><span class="upload-icon" aria-hidden="true">↑</span><strong>选择文件或拖到这里</strong><small>TXT、MD、DOCX · 最大 4 MB</small></label>
+        <input class="hidden" id="file" type="file" accept=".txt,.md,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        <p id="file-status" class="file-status" aria-live="polite"></p>
+        <label class="draft-label" for="draft">也可直接粘贴稿件 <span id="count">0 字</span></label>
+        <textarea id="draft" rows="9" maxlength="30000" placeholder="建议第一行填写标题，下方粘贴正文。"></textarea>
+        <p id="input-error" class="error" role="alert"></p>
+        <div class="key-control">
+          <div class="key-heading"><span>本机 Codex</span><span id="account-state" class="pill" aria-live="polite">检查登录状态…</span></div>
+          <p id="account-hint" class="hint">联网核查由本机 Codex 使用你的 ChatGPT 账号运行。</p>
+          <div class="actions">
+            <button id="login" type="button" class="secondary" hidden>登录 ChatGPT</button>
+            <a id="resume-login" class="quiet" href="https://auth.openai.com/" target="_blank" rel="noopener noreferrer" hidden>继续登录</a>
+            <a id="install-codex" class="quiet" href="https://learn.chatgpt.com/docs/cli" target="_blank" rel="noopener noreferrer" hidden>安装 Codex CLI</a>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="open-gpt" type="button" class="primary" disabled>开始联网核查</button>
+          <button id="analyze" type="button" class="secondary" disabled>本地初筛</button>
+          <button id="cancel-review" type="button" class="quiet" hidden>停止等待</button>
+        </div>
+        <p id="review-error" class="error" role="alert"></p>
+      </section>
+      <section class="panel result-panel" id="results" aria-labelledby="result-title">
+        <div class="panel-head"><h2 id="result-title">分析结果</h2><span class="pill" id="mode">等待稿件</span></div>
+        <div id="result" aria-live="polite"><div class="empty"><span class="report-icon" aria-hidden="true"></span><h3>还没有分析结果</h3><p>上传或粘贴稿件后开始核查。<br>也可以从下方选择一篇已复核的案例。</p></div></div>
+      </section>
+    </div>
+    <section class="library" id="library" aria-labelledby="library-title">
+      <div class="library-head"><div><p class="kicker">真实稿件试跑</p><h2 id="library-title">测试案例</h2></div><p>量子位、机器之心、新智元各 2 篇</p></div>
+      <div id="cases" class="cases"></div>
+      <p class="hint">六篇稿件已通读复核。每条问题均标出稿件原句和判断依据。</p>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>求实</span><span>科技稿件发布前核查</span></footer>
+</body>
+</html>
