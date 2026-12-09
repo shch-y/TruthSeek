@@ -1,19 +1,21 @@
-求实本地版
+求实 · 核查阅读器
 
-首次使用
-1. 安装 Node.js 22 或更新版本。联网核查需要 Codex CLI 或 opencode 二者之一：确认终端可以运行 node --version，以及 codex --version 或 opencode --version。
-2. 解压到本机。Windows 双击「启动求实.cmd」。macOS 或 Linux 在解压目录运行 node server.mjs --open。
-3. 浏览器打开 http://127.0.0.1:8764/。求实默认先用已登录的 Codex，否则改用 opencode。用 Codex 时点击「登录 ChatGPT」并在官方页面完成授权；用 opencode 时无需在求实里登录，页面会显示当前模型。
+打开方式
+1. 安装 Node.js 22 或更新版本。
+2. 在目录运行 node server.mjs --open；Windows 双击「启动求实.cmd」。
+3. 浏览器打开 http://127.0.0.1:8764/。无需登录，也不需要 Codex 或 opencode。
 
-核查稿件
-上传 DOCX、TXT 或 Markdown 文件，也可以粘贴正文。点击「开始联网核查」后，结果直接显示在右侧。六篇演示案例随本地版附带。案例和本地初筛无需登录。
+怎么读
+首页是已复核科技报道的标题、摘要和问题类型。点开一篇，可以看到原文全文：有问题的句子会在文中标出，右侧（手机上为下方）的批注给出问题、建议表述和可打开的来源。点击文中标出的句子，可以跳到对应批注。
 
-登录与用量
-求实通过本机的 Codex CLI 或 opencode 运行联网核查。Codex 使用本机登录的 ChatGPT 账号及其用量；opencode 使用你在 opencode 中配置的模型。稿件会发送给对应的模型服务商处理。核查以临时会话运行，求实不保存登录凭据或稿件文件。关闭启动窗口会停止本机网页服务。
+筛选与搜索
+顶部可按「事实错误 / 表述修正 / 待补证据」筛选，右上角可以搜索标题、媒体或结论。
 
-如果页面提示缺少 Codex CLI，安装后重新启动求实。如果终端里能运行 Codex 而网页仍找不到它，可以把 QIUSHI_CODEX_BIN 设置为 codex 可执行文件的绝对路径，再启动。
-如果使用 opencode，可用 QIUSHI_BACKEND=opencode 强制启用，并用 QIUSHI_OPENCODE_MODEL 指定模型。
-如果登录窗口没有打开，在终端运行 codex login，完成官方登录后刷新本地页面。
+导入新报道
+顶部打开「核查流程」，粘贴标题和正文，依次走「前置过滤 → LLM 核查 → 生成批注」。前置过滤是本地规则，负责找可疑句；LLM 负责联网判断和找来源。最后可以加入本地信息流，或导出 JSON 永久加入 public/cases.js 与 public/bodies.js。
 
-Codex CLI 安装说明
-https://learn.chatgpt.com/docs/cli
+数据与核查引擎
+六篇内置报道的标题、摘要和批注在 public/cases.js，原文全文在 public/bodies.js。仓库仍保留本地初筛与 Codex/opencode 联网核查接口，读者版页面不调用它们。
+
+隐私
+读者版只读取本地案例，不向外发送阅读内容；服务只监听 127.0.0.1。

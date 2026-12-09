@@ -2,7 +2,7 @@
   "name": "truthseek",
   "version": "1.0.0",
   "private": true,
-  "description": "求实 — 科技稿件发布前的事实核查本地工作台",
+  "description": "求实 — 科技稿件核查阅读器",
   "scripts": {
     "start": "node server.mjs --open"
   },

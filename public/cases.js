@@ -9,6 +9,8 @@ const reviewCases = (() => {
   return [
     {
       id: "qbitai-claude", publisher: "量子位", label: "Claude 情绪研究的结论边界",
+      title: "Claude 有 171 种情绪？研究结论被标题放大了",
+      topic: "模型研究",
       articleLabel: "阅读稿件 · 量子位署名转载",
       url: "https://finance.sina.com.cn/stock/t/2026-04-03/doc-inhtfeqx7057010.shtml",
       report: {
@@ -33,6 +35,8 @@ const reviewCases = (() => {
     },
     {
       id: "qbitai-genie", publisher: "量子位", label: "Genie 的输入和训练配置",
+      title: "Genie 能直接读文字吗？论文里的输入方式被写混了",
+      topic: "多模态",
       articleLabel: "阅读稿件 · 量子位官网", url: "https://www.qbitai.com/2024/02/123656.html",
       report: {
         summary: "正文混淆了 Genie 和前置文生图模型的输入，也把两个训练实验合写成同一个模型。",
@@ -58,6 +62,8 @@ const reviewCases = (() => {
     },
     {
       id: "jiqizhixin-veo", publisher: "机器之心", label: "Veo 3.1 时长换算",
+      title: "Veo 3.1 真能生成两分半视频？148 秒换算错了",
+      topic: "视频生成",
       articleLabel: "阅读稿件 · 智源社区转载", url: "https://hub.baai.ac.cn/view/49557",
       report: {
         summary: "规格段把 148 秒换算成了超过两分半，和同一句给出的秒数冲突。",
@@ -75,6 +81,8 @@ const reviewCases = (() => {
     },
     {
       id: "jiqizhixin-sendov", publisher: "机器之心", label: "高斯–卢卡斯定理的边界",
+      title: "高斯–卢卡斯定理：临界点一定在凸包内部吗？",
+      topic: "数学",
       articleLabel: "阅读稿件 · 机器之心署名转载",
       url: "https://finance.sina.cn/tech/2026-08-16/detail-ininnqpt7928190.d.html?fromtech=1&wm=3049_0015",
       wechat: "https://mp.weixin.qq.com/s?__biz=MzA5ODUxOTA5Mg==&mid=2652609630&idx=2&sn=3e3de14bf50dd3d9e4705c20d47c6434",
@@ -95,6 +103,8 @@ const reviewCases = (() => {
     },
     {
       id: "aiera-claude", publisher: "新智元", label: "Claude 训练阶段与 22% 的口径",
+      title: "Claude 的 22% 勒索率，到底来自哪个模型？",
+      topic: "模型研究",
       articleLabel: "阅读稿件 · 智源社区转载", url: "https://hub.baai.ac.cn/view/55021",
       wechat: "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA%3D%3D&idx=1&mid=2652703229&sn=c30ead6c7e41f5a9c2a056f934fee182",
       report: {
@@ -121,13 +131,15 @@ const reviewCases = (() => {
     },
     {
       id: "aiera-sora", publisher: "新智元", label: "AI 短片的创作署名",
+      title: "这部获奖 AI 短片，其实有两位导演",
+      topic: "AI 影像",
       articleLabel: "阅读稿件 · 新智元澎湃号", url: "https://www.thepaper.cn/newsDetail_forward_26520537",
       wechat: "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA%3D%3D&idx=1&mid=2652449432&sn=7a7354bac5588b30d4f1bf69f8ddcaac",
       report: {
         summary: "介绍获奖短片时，原稿只提到一位创作者。赛事官方署名列出两位导演。",
         findings: [
           finding("「国外网友热评十大AI电影」中「1 怀旧宇航员」的首段",
-            "这部AI短片，出自一位叫Shang Chi的网友之手。",
+            "这个AI短片，出自一位叫Shang Chi的网友之手。",
             "出自一位叫Shang Chi的网友之手",
             "创作署名不完整", "qualified",
             "赛事官方发布的短片把 Shang Zhu 和 Ya Gao 都列为导演，并单独把 Shang Zhu 列为编剧。稿件将短片归于一人，漏掉了共同导演。",

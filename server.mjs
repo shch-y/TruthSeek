@@ -15,6 +15,8 @@ const mime = {
   "/index.html": "text/html; charset=utf-8",
   "/style.css": "text/css; charset=utf-8",
   "/cases.js": "text/javascript; charset=utf-8",
+  "/bodies.js": "text/javascript; charset=utf-8",
+  "/demo-article.js": "text/javascript; charset=utf-8",
   "/engine.js": "text/javascript; charset=utf-8",
   "/app.js": "text/javascript; charset=utf-8"
 };
